@@ -10,19 +10,25 @@ type Order = {
     status: 'ordered' | 'completed';
 };
 
-const menu: Pizza[] = [
-    { id: 1, name: 'Margherita', price: 8 },
-    { id: 2, name: 'Pepperoni', price: 10 },
-    { id: 3, name: 'Hawaiian', price: 10 },
-    { id: 4, name: 'Veggie', price: 3 },
-];
-
 let cashInRegister: number = 100;
 let nextOrderId: number = 1;
+let nextPizzaId: number = 1;
 const orderHistory: Order[] = [];
 
-function addNewPizza(pizzaObj: Pizza): void {
-    menu.push(pizzaObj);
+const menu: Pizza[] = [
+    { id: nextPizzaId++, name: 'Margherita', price: 8 },
+    { id: nextPizzaId++, name: 'Pepperoni', price: 10 },
+    { id: nextPizzaId++, name: 'Hawaiian', price: 10 },
+    { id: nextPizzaId++, name: 'Veggie', price: 3 },
+];
+
+function addNewPizza(pizzaObj: Omit<Pizza, 'id'>): Pizza {
+    const newPizza: Pizza = {
+        id: nextPizzaId++,
+        ...pizzaObj,
+    };
+    menu.push(newPizza);
+    return newPizza;
 }
 
 function placeOrder(pizzaName: string): Order | undefined {
@@ -71,9 +77,9 @@ function getPizzaDetails(identifier: string | number): Pizza | undefined {
     }
 }
 
-addNewPizza({ id: 6, name: 'Chicken Bacon Ranch', price: 12 });
-addNewPizza({ id: 7, name: 'BBQ Chicken', price: 12 });
-addNewPizza({ id: 8, name: 'Spicy Sausage', price: 11 });
+addNewPizza({ name: 'Chicken Bacon Ranch', price: 12 });
+addNewPizza({ name: 'BBQ Chicken', price: 12 });
+addNewPizza({ name: 'Spicy Sausage', price: 11 });
 
 placeOrder('Chicken Bacon Ranch');
 completeOrder(1);
