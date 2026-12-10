@@ -7,7 +7,7 @@ import Header from './components/Header'; // Typing React Component
 import GameStatus from './components/GameStatus'; // Typing Component  || Custom Component Prop Types
 import LanguageChips from './components/LanguageChips';
 import WordLetters from './components/WordLetters';
-import AriaLiveStatus from './components/AriaLiveStatus';
+import AriaLiveStatus from './components/AriaLiveStatus'; // AriaLiveStatus Component Challenge (Practice Custom Prop Types)
 import Keyboard from './components/Keyboard';
 import NewGameButton from './components/NewGameButton';
 
