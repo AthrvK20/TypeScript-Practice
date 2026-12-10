@@ -3,6 +3,24 @@ import { getFarewellText } from '../utils';
 import { languages } from '../languages';
 import type { JSX } from 'react/jsx-runtime';
 
+type gameStatusProps = {
+    isGameWon: boolean;
+    isGameLost: boolean;
+    isGameOver: boolean;
+    isLastGuessIncorrect: boolean;
+    wrongGuessCount: number;
+};
+
+/*
+export default function GameStatus({
+    isGameWon,
+    isGameLost,
+    isGameOver,
+    isLastGuessIncorrect,
+    wrongGuessCount,
+}: gameStatusProps): JSX.Element {}
+*/
+
 export default function GameStatus({
     isGameWon,
     isGameLost,
@@ -16,6 +34,7 @@ export default function GameStatus({
     isLastGuessIncorrect: boolean;
     wrongGuessCount: number;
 }): JSX.Element {
+    
     const gameStatusClass: string = clsx('game-status', {
         won: isGameWon,
         lost: isGameLost,

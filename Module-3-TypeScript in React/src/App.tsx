@@ -4,7 +4,7 @@ import { getRandomWord } from './utils';
 
 import ConfettiContainer from './components/ConfettiContainer'; // Typing Component Props || JSX Element or null
 import Header from './components/Header'; // Typing React Component
-import GameStatus from './components/GameStatus'; // Typing Component Props
+import GameStatus from './components/GameStatus'; // Typing Component  || Custom Component Prop Types
 import LanguageChips from './components/LanguageChips';
 import WordLetters from './components/WordLetters';
 import AriaLiveStatus from './components/AriaLiveStatus';
