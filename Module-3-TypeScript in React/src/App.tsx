@@ -6,7 +6,7 @@ import ConfettiContainer from './components/ConfettiContainer'; // Typing Compon
 import Header from './components/Header'; // Typing React Component
 import GameStatus from './components/GameStatus'; // Typing Component  || Custom Component Prop Types
 import LanguageChips from './components/LanguageChips'; // Component Props and Imported Types || Element within an Element
-import WordLetters from './components/WordLetters';
+import WordLetters from './components/WordLetters'; // Challenge
 import AriaLiveStatus from './components/AriaLiveStatus'; // AriaLiveStatus Component Challenge (Practice Custom Prop Types)
 import Keyboard from './components/Keyboard';
 import NewGameButton from './components/NewGameButton';
