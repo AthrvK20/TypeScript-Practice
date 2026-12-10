@@ -3,6 +3,12 @@ type Pizza = {
     price: number;
 };
 
+type Order = {
+    id: number;
+    pizza: Pizza;
+    status: string;
+};
+
 const menu = [
     { name: 'Margherita', price: 8 },
     { name: 'Pepperoni', price: 10 },
@@ -12,7 +18,7 @@ const menu = [
 
 let cashInRegister: number = 100;
 let nextOrderId: number = 1;
-const orderQueue = [];
+const orderHistory: Order[] = [];
 
 function addNewPizza(pizzaObj: Pizza) {
     menu.push(pizzaObj);
@@ -34,14 +40,17 @@ function placeOrder(pizzaName: string) {
         status: 'ordered',
     };
 
-    orderQueue.push(newOrder);
+    orderHistory.push(newOrder);
 
     return newOrder;
 }
 
 function completeOrder(orderId: number) {
-    const order = orderQueue.find((order) => order.id === orderId);
-    console.log(orderId);
+    const order = orderHistory.find((order) => order.id === orderId);
+    if (!order) {
+        console.error(`${orderId} does not exists`);
+        return;
+    }
     order.status = 'completed';
     return order;
 }
@@ -53,4 +62,4 @@ addNewPizza({ name: 'Spicy Sausage', price: 11 });
 placeOrder('Chicken Bacon Ranch');
 completeOrder(1);
 
-console.log({ menu, cashInRegister, orderQueue });
+console.log({ menu, cashInRegister, orderHistory });
