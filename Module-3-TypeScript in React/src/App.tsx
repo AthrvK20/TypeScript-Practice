@@ -9,7 +9,7 @@ import LanguageChips from './components/LanguageChips'; // Component Props and I
 import WordLetters from './components/WordLetters'; // Challenge
 import AriaLiveStatus from './components/AriaLiveStatus'; // AriaLiveStatus Component Challenge (Practice Custom Prop Types)
 import Keyboard from './components/Keyboard';
-import NewGameButton from './components/NewGameButton';
+import NewGameButton from './components/NewGameButton'; // Typing Function Props
 
 export default function AssemblyEndgame() {
     // State values
