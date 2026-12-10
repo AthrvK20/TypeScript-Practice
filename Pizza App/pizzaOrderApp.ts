@@ -62,8 +62,12 @@ function getPizzaDetails(identifier: string | number) {
             (pizzaObj) =>
                 pizzaObj.name.toLowerCase() === identifier.toLowerCase(),
         );
+    } else if (typeof identifier === 'number') {
+        return menu.find((pizza) => pizza.id === identifier);
     } else {
-        return menu.find((pizzaObj) => pizzaObj.id === identifier);
+        throw new TypeError(
+            'Parameter `identifier` must be either a string or a number',
+        );
     }
 }
 
