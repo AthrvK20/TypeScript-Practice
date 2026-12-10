@@ -1,11 +1,15 @@
-export default function Header() {
+import type { JSX } from 'react/jsx-runtime';
+
+export default function Header(): JSX.Element {
     return (
         <header>
             <h1>Assembly: Endgame</h1>
-            <p>Guess the word within 8 attempts to keep the
-                programming world safe from Assembly!</p>
+            <p>
+                Guess the word within 8 attempts to keep the programming world
+                safe from Assembly!
+            </p>
         </header>
-    )
+    );
 }
 
 /*
