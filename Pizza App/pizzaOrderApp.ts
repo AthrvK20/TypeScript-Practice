@@ -52,6 +52,26 @@ function placeOrder(pizzaName: string): Order | undefined {
     return newOrder;
 }
 
+// function addToArray<T>(array: T[], item: T): T[] {
+//     array.push(item);
+//     return array;
+// }
+
+// // example usage:
+// addToArray<Pizza>(menu, {
+//     id: nextPizzaId++,
+//     name: 'Chicken Bacon Ranch',
+//     price: 12,
+// });
+// addToArray<Order>(orderHistory, {
+//     id: nextOrderId++,
+//     pizza: menu[2],
+//     status: 'completed',
+// });
+
+// console.log(menu);
+// console.log(orderHistory);
+
 function completeOrder(orderId: number): Order | undefined {
     const order = orderHistory.find((order) => order.id === orderId);
     if (!order) {
