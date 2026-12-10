@@ -4,8 +4,7 @@ ages.push(23);
 // ages.push('23')
 // ages.push(true)
 
-
-// Example 
+// Example
 
 type Person = {
     name: string;
@@ -25,4 +24,8 @@ let person2: Person = {
     isStudent: false,
 };
 
-let people : Person[] = [person1, person2]
+let people: Person[] = [person1, person2];
+
+// Example:
+// define an array of objects, where each object contains a string property name and a number property age
+Array<{name: string, age: number}>
