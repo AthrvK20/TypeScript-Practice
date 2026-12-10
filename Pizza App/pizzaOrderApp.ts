@@ -56,6 +56,17 @@ function completeOrder(orderId: number) {
     return order;
 }
 
+function getPizzaDetails(identifier: string | number) {
+    if (typeof identifier === 'string') {
+        return menu.find(
+            (pizzaObj) =>
+                pizzaObj.name.toLowerCase() === identifier.toLowerCase(),
+        );
+    } else {
+        return menu.find((pizzaObj) => pizzaObj.id === identifier);
+    }
+}
+
 addNewPizza({ id: 6, name: 'Chicken Bacon Ranch', price: 12 });
 addNewPizza({ id: 7, name: 'BBQ Chicken', price: 12 });
 addNewPizza({ id: 8, name: 'Spicy Sausage', price: 11 });
