@@ -56,7 +56,7 @@ function completeOrder(orderId: number) {
     return order;
 }
 
-function getPizzaDetails(identifier: string | number) {
+function getPizzaDetails(identifier: string | number): Pizza | undefined {
     if (typeof identifier === 'string') {
         return menu.find(
             (pizzaObj) =>
