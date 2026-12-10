@@ -12,19 +12,21 @@ export default function LanguageChips({
     languages,
     wrongGuessCount,
 }: LanguageChipsProps): JSX.Element {
-    const languageElements = languages.map((lang, index) => {
-        const isLanguageLost = index < wrongGuessCount;
-        const styles = {
-            backgroundColor: lang.backgroundColor,
-            color: lang.color,
-        };
-        const className = clsx('chip', isLanguageLost && 'lost');
-        return (
-            <span className={className} style={styles} key={lang.name}>
-                {lang.name}
-            </span>
-        );
-    });
+    const languageElements: JSX.Element[] = languages.map(
+        (lang, index): JSX.Element => {
+            const isLanguageLost: boolean = index < wrongGuessCount;
+            const styles: Omit<Language, 'name'> = {
+                backgroundColor: lang.backgroundColor,
+                color: lang.color,
+            };
+            const className: string = clsx('chip', isLanguageLost && 'lost');
+            return (
+                <span className={className} style={styles} key={lang.name}>
+                    {lang.name}
+                </span>
+            );
+        },
+    );
 
     return <section className="language-chips">{languageElements}</section>;
 }

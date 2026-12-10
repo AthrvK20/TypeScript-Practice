@@ -5,7 +5,7 @@ import { getRandomWord } from './utils';
 import ConfettiContainer from './components/ConfettiContainer'; // Typing Component Props || JSX Element or null
 import Header from './components/Header'; // Typing React Component
 import GameStatus from './components/GameStatus'; // Typing Component  || Custom Component Prop Types
-import LanguageChips from './components/LanguageChips'; // Component Props and Imported Types
+import LanguageChips from './components/LanguageChips'; // Component Props and Imported Types || Element within an Element
 import WordLetters from './components/WordLetters';
 import AriaLiveStatus from './components/AriaLiveStatus'; // AriaLiveStatus Component Challenge (Practice Custom Prop Types)
 import Keyboard from './components/Keyboard';
