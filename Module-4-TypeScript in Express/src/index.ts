@@ -1,6 +1,7 @@
 import express from 'express';
 import type { Express, Request, Response } from 'express';
 import { pets } from './data/pets.js';
+import cors from 'cors'
 
 const PORT = 8000;
 

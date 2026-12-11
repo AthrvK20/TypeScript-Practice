@@ -29,3 +29,8 @@ npx tsc
 
 npx tsc - build
 node dist/index.js - start
+
+
+# cors
+npm i cors
+npm i -D @types/cors
