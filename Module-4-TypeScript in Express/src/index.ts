@@ -10,19 +10,27 @@ type Pet = {
     species: string;
     adopted: boolean;
     age: number;
-};
+}[];
 
-const pet: Pet = {
-    name: 'Gola',
-    species: 'Cat',
-    adopted: true,
-    age: 1,
-};
+const pets: Pet = [
+    {
+        name: 'Gola',
+        species: 'Cat',
+        adopted: true,
+        age: 1,
+    },
+    {
+        name: 'Rubik',
+        species: 'Cat',
+        adopted: true,
+        age: 3,
+    },
+];
 
 app.get('/', (req, res) => {
-    res.json(pet);
+    res.json(pets);
 });
 
 app.listen(PORT, (): void => {
-    console.log(`Listening on POST ${PORT}`);
+    console.log(`Listening on POST: ${PORT}`);
 });
