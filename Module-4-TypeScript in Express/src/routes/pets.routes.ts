@@ -2,6 +2,8 @@ import express from 'express';
 import type { Router } from 'express';
 import { getPetbyId, getPets } from '../controllers/pets.controllers.js';
 
+import { validateNumericId } from '../middleware/pets.middleware.js';
+
 export const petRouter: Router = express.Router();
 
 // specific Response Type: res: Response<type>
@@ -13,4 +15,4 @@ export const petRouter: Router = express.Router();
 petRouter.get('/', getPets);
 
 // specific Request Types: req: Request<{key: type}>
-petRouter.get('/:id', getPetbyId);
+petRouter.get('/:id', validateNumericId, getPetbyId);
