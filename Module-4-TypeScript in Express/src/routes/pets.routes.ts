@@ -3,6 +3,7 @@ import type { Router } from 'express';
 import { getPetbyId, getPets } from '../controllers/pets.controllers.js';
 
 import { validateNumericId } from '../middleware/pets.middleware.js';
+import { pleaseAuth } from '../middleware/pleaseAuth.middleware.js';
 
 export const petRouter: Router = express.Router();
 
@@ -15,4 +16,4 @@ export const petRouter: Router = express.Router();
 petRouter.get('/', getPets);
 
 // specific Request Types: req: Request<{key: type}>
-petRouter.get('/:id', validateNumericId, getPetbyId);
+petRouter.get('/:id', pleaseAuth, validateNumericId, getPetbyId);
