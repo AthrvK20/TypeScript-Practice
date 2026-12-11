@@ -19,3 +19,10 @@ CHALLENGE: Set up an Express+TypeScript environment
         "outDir": "dist"
     }
 }
+
+
+
+
+
+# Compile TS files:
+npx tsc
