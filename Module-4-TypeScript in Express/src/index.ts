@@ -11,6 +11,10 @@ app.get('/', (req: Request, res: Response): void => {
     res.json(pets);
 });
 
+app.use((req: Request, res: Response): void => {
+    res.json({message: 'Route Not Found'})
+})
+
 app.listen(PORT, (): void => {
     console.log(`Listening on POST: ${PORT}`);
 });
