@@ -14,19 +14,25 @@ const app: Express = express();
 // });
 
 // String Query Params
-app.get('/', (req: Request, res: Response<Pet[]>): void => {
-    const { species } = req.query;
+app.get(
+    '/',
+    (
+        req: Request<{}, unknown, {}, { species?: string }>,
+        res: Response<Pet[]>,
+    ): void => {
+        const { species } = req.query;
 
-    let filteredPets: Pet[] = pets;
+        let filteredPets: Pet[] = pets;
 
-    if (species) {
-        filteredPets = filteredPets.filter((pet: Pet): boolean => {
-            return pet.species.toLowerCase() === species.toLowerCase();
-        });
-    }
+        if (species) {
+            filteredPets = filteredPets.filter((pet: Pet): boolean => {
+                return pet.species.toLowerCase() === species.toLowerCase();
+            });
+        }
 
-    res.json(filteredPets);
-});
+        res.json(filteredPets);
+    },
+);
 
 // specific Request Types: req: Request<{key: type}>
 app.get(
