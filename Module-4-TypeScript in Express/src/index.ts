@@ -9,8 +9,23 @@ const PORT = 8000;
 const app: Express = express();
 
 // specific Response Type: res: Response<type>
+// app.get('/', (req: Request, res: Response<Pet[]>): void => {
+//     res.json(pets);
+// });
+
+// String Query Params
 app.get('/', (req: Request, res: Response<Pet[]>): void => {
-    res.json(pets);
+    const { species } = req.query;
+
+    let filteredPets: Pet[] = pets;
+
+    if (species) {
+        filteredPets = filteredPets.filter((pet: Pet): boolean => {
+            return pet.species.toLowerCase() === species.toLowerCase();
+        });
+    }
+
+    res.json(filteredPets);
 });
 
 // specific Request Types: req: Request<{key: type}>
