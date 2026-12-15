@@ -1,7 +1,7 @@
 // Level 9: Generic types and interfaces
 
 // Exercise 31. Write this:
-interface Box<T> {
+export interface Box<T> {
     value: T;
 }
 // Create a Box<number> and a Box<string>. Then try assigning
