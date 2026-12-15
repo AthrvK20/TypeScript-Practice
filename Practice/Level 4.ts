@@ -51,20 +51,20 @@ function move(dir: 'up' | 'down' | 'left' | 'right'): string {
 // Make two book objects, one with an isbn and one without.
 // Then write a function describeBook(book: Book): string.
 
-interface Book {
+export interface Book {
     title: string;
     author: string;
     pages: number;
     isbn?: string;
 }
 
-const book1: Book = {
+export const book1: Book = {
     title: 'A',
     author: 'A',
     pages: 123,
 };
 
-const book2: Book = {
+export const book2: Book = {
     title: 'B',
     author: 'B',
     pages: 124,
