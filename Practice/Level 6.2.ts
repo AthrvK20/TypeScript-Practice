@@ -30,7 +30,7 @@ function lastItem<T>(items: T[]): T {
     return items[items.length - 1];
 }
 
-function wrapInArray<T>(item: T): T[] {
+export function wrapInArray<T>(item: T): T[] {
     return [item];
 }
 
