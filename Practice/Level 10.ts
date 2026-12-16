@@ -33,7 +33,7 @@ interface Stack<T> {
 //     push: (item) => stack.items.push(item),
 //     peek: () => stack.items[stack.items.length - 1],
 // };
-const stack: Stack<string> = {
+export const stack: Stack<string> = {
     items: ['A', 'B'],
     push(item) {
         this.items.push(item);
