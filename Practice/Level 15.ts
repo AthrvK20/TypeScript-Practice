@@ -21,7 +21,7 @@ function handle(result: Result): string {
 const success: Success = { status: 'success', message: 'oops' }; // Error: Object literal may only specify known properties, and 'message' does not exist in type 'Success'.
 
 // Exercise 55. Model shapes with a discriminated union:
-type Shape =
+export type Shape =
     | { kind: 'circle'; radius: number }
     | { kind: 'square'; size: number }
     | { kind: 'rectangle'; width: number; height: number }
